@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": "Project Setup",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ili9341", "id": "tft", "top": -60, "left": 220, "rotate": 90, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:3V3", "tft:VCC", "red", [] ],
+    [ "esp:3V3", "tft:LED", "red", [] ],
+    [ "esp:GND.1", "tft:GND", "black", [] ],
+    [ "esp:10", "tft:CS", "yellow", [] ],
+    [ "esp:8", "tft:RST", "orange", [] ],
+    [ "esp:9", "tft:D/C", "green", [] ],
+    [ "esp:11", "tft:MOSI", "blue", [] ],
+    [ "esp:12", "tft:SCK", "purple", [] ],
+    [ "esp:13", "tft:MISO", "gray", [] ]
+  ]
+}
