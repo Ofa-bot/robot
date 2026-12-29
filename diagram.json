@@ -3,18 +3,59 @@
   "author": "Project Setup",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
-    { "type": "wokwi-ili9341", "id": "tft", "top": -60, "left": 220, "rotate": 90, "attrs": {} }
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ili9341-cap-touch",
+      "id": "tft",
+      "top": -60,
+      "left": 300,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc",
+      "top": 180,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": 300,
+      "left": 220,
+      "attrs": {}
+    }
   ],
   "connections": [
-    [ "esp:3V3", "tft:VCC", "red", [] ],
-    [ "esp:3V3", "tft:LED", "red", [] ],
-    [ "esp:GND.1", "tft:GND", "black", [] ],
-    [ "esp:10", "tft:CS", "yellow", [] ],
-    [ "esp:8", "tft:RST", "orange", [] ],
-    [ "esp:9", "tft:D/C", "green", [] ],
-    [ "esp:11", "tft:MOSI", "blue", [] ],
-    [ "esp:12", "tft:SCK", "purple", [] ],
-    [ "esp:13", "tft:MISO", "gray", [] ]
+    ["esp:3V3", "tft:VCC", "red", []],
+    ["esp:3V3", "tft:LED", "red", []],
+    ["esp:GND.1", "tft:GND", "black", []],
+    ["esp:10", "tft:CS", "yellow", []],
+    ["esp:8", "tft:RST", "orange", []],
+    ["esp:9", "tft:D/C", "green", []],
+    ["esp:11", "tft:MOSI", "blue", []],
+    ["esp:12", "tft:SCK", "purple", []],
+    ["esp:13", "tft:MISO", "gray", []],
+
+    ["esp:6", "tft:SDA", "green", []],
+    ["esp:7", "tft:SCL", "purple", []],
+
+    ["esp:5V", "rtc:5V", "red", []],
+    ["esp:GND.1", "rtc:GND", "black", []],
+    ["esp:6", "rtc:SDA", "green", []],
+    ["esp:7", "rtc:SCL", "purple", []],
+
+    ["esp:3V3", "imu:VCC", "red", []],
+    ["esp:GND.1", "imu:GND", "black", []],
+    ["esp:6", "imu:SDA", "green", []],
+    ["esp:7", "imu:SCL", "purple", []],
+    ["esp:3V3", "imu:AD0", "orange", []]
   ]
 }
